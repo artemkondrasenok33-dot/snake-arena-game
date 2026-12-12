@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101311">
+  <title>Snake Arena</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Snake Arena">
+        <span class="brand-mark">S</span><span>SNAKE<span class="muted">ARENA</span></span>
+      </a>
+      <div class="profile-pill"><span class="online-dot"></span><span id="player-name">Игрок</span></div>
+    </header>
+
+    <section id="home-screen" class="screen">
+      <div class="hero">
+        <p class="eyebrow">АРКАДА • СЕЗОН 01</p>
+        <h1>Твой ход.<br><span>Твой рекорд.</span></h1>
+        <p class="subtext">Собирай бонусы, расти и поднимайся в таблице лидеров.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>ЛИЧНЫЙ РЕКОРД</span><strong id="home-best">0</strong></article>
+        <article class="stat-card"><span>СЫГРАНО ПАРТИЙ</span><strong id="home-games">0</strong></article>
+      </div>
+      <button id="play-button" class="primary-button">Играть <span>→</span></button>
+      <div class="menu-grid">
+        <button class="menu-card" data-screen="leaderboard-screen"><span class="menu-icon">↗</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
+        <button class="menu-card" data-screen="how-screen"><span class="menu-icon">ⓘ</span><b>Как играть</b><small>Правила и бонусы</small></button>
+      </div>
+      <p class="footer-note">SNAKE ARENA <span>•</span> ПЕРВАЯ ВЕРСИЯ</p>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <div class="game-heading">
+        <button id="back-button" class="icon-button" aria-label="Назад">←</button>
+        <div><p class="eyebrow">ТЕКУЩАЯ ИГРА</p><h2>Арена</h2></div>
+        <button id="pause-button" class="icon-button" aria-label="Пауза">Ⅱ</button>
+      </div>
+      <div class="score-row">
+        <div><span>СЧЁТ</span><strong id="score">0</strong></div>
+        <div><span>РЕКОРД</span><strong id="game-best">0</strong></div>
+        <div><span>ДЛИНА</span><strong id="length">3</strong></div>
+      </div>
+      <div class="board-wrap">
+        <canvas id="game-canvas" width="420" height="420" aria-label="Игровое поле"></canvas>
+        <div id="overlay" class="game-overlay">
+          <div class="overlay-panel">
+            <p class="eyebrow" id="overlay-kicker">ГОТОВ?</p>
+            <h2 id="overlay-title">Начинаем?</h2>
+            <p id="overlay-text">Собирай еду и не врезайся в стены или себя.</p>
+            <button id="overlay-button" class="primary-button">Старт <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="bonus-legend"><span><i class="dot normal"></i> +1 обычная</span><span><i class="dot gold"></i> +2 золотая</span><span><i class="dot rare"></i> +3 редкая</span></div>
+      <div class="controls" aria-label="Сенсорное управление">
+        <span></span><button data-dir="up">↑</button><span></span>
+        <button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button>
+      </div>
+    </section>
+
+    <section id="leaderboard-screen" class="screen hidden">
+      <div class="section-heading"><button class="icon-button back-home">←</button><div><p class="eyebrow">СОРЕВНОВАНИЕ</p><h2>Рейтинг</h2></div></div>
+      <div class="notice"><span>ⓘ</span><p>Демонстрационный рейтинг. Онлайн-таблица появится после подключения сервера.</p></div>
+      <div class="leader-list" id="leader-list"></div>
+    </section>
+
+    <section id="how-screen" class="screen hidden">
+      <div class="section-heading"><button class="icon-button back-home">←</button><div><p class="eyebrow">ПРАВИЛА</p><h2>Как играть</h2></div></div>
+      <article class="info-card"><h3>Управление</h3><p>Используй стрелки на экране, свайпы по полю или клавиши WASD и стрелки на компьютере.</p></article>
+      <article class="info-card"><h3>Собирай еду</h3><p><span class="inline-dot normal"></span> Обычная еда увеличивает длину на 1.</p><p><span class="inline-dot gold"></span> Золотая — на 2.</p><p><span class="inline-dot rare"></span> Редкая — на 3.</p></article>
+      <article class="info-card"><h3>Цель</h3><p>Набери как можно больше очков. Столкновение со стеной или собственным хвостом завершает партию.</p></article>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
